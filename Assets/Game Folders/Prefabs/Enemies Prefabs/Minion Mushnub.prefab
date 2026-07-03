@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3859611180729595793}
   - component: {fileID: 5561434616263183724}
   m_Layer: 7
-  m_Name: Enemy Mushnub
+  m_Name: Minion Mushnub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8c1a0edf25ecee40bfe9e7d0ec72429, type: 3}
-  m_Name: Green Blob
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySO
-  enemyName: Green Blob
-  enemyLevel: 1
-  enemyHp: 20
-  enemySpeed: 0.5
-  enemyReactionTime: 5
+  m_Script: {fileID: 11500000, guid: 47dba90a7f7d8964b886915a91444fdf, type: 3}
+  m_Name: Electric Bomb
+  m_EditorClassIdentifier: Assembly-CSharp::BombSO
+  bombName: Poison
+  damage: 5
+  radius: 5
+  fx: 2
+  criticalChances: 50
