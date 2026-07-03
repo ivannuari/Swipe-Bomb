@@ -1,9 +1,9 @@
+using System;
 using UnityEngine;
 
 public class Bomb : MonoBehaviour
 {
-    [SerializeField] private float explosionRadius = 3f;
-    [SerializeField] private float damage = 5f;
+    [SerializeField] private BombSO data;
     [SerializeField] private LayerMask enemyLayer; // set layer "Enemy" di inspector
 
     private Rigidbody rb;
@@ -11,6 +11,11 @@ public class Bomb : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+    }
+
+    public void SetData(BombSO activeBomb)
+    {
+        data = activeBomb;
     }
 
     public void Shoot(Vector3 force)
@@ -30,14 +35,13 @@ public class Bomb : MonoBehaviour
     {
         Instantiate(GameController.Instance.GetExplotionFx(), transform.position, Quaternion.identity);
 
-        Collider[] hitEnemies = Physics.OverlapSphere(transform.position, explosionRadius, enemyLayer);
+        Collider[] hitEnemies = Physics.OverlapSphere(transform.position, data.explotionRadius, enemyLayer);
         foreach (Collider hit in hitEnemies)
         {
-            Debug.Log(hit.gameObject.name);
             Enemy enemy = hit.GetComponent<Enemy>();
             if (enemy != null)
             {
-                enemy.TakeDamage(damage, transform.position);
+                enemy.TakeDamage(data.damage, transform.position);
             }
         }
 
@@ -48,6 +52,6 @@ public class Bomb : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, explosionRadius);
+        Gizmos.DrawWireSphere(transform.position, data.explotionRadius);
     }
 }

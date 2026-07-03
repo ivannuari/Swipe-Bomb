@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Cannon : MonoBehaviour
@@ -5,6 +6,8 @@ public class Cannon : MonoBehaviour
     [SerializeField] private Transform nozzle;
     [SerializeField] private Transform turretTransform;
     [SerializeField] private Transform barrelTransform;
+
+    [SerializeField] private GameObject Fx;
 
     [Header("Force Settings")]
     [SerializeField] private float forwardForce = 15f;   // kekuatan maju (Z)
@@ -29,11 +32,18 @@ public class Cannon : MonoBehaviour
     {
         var _prefab = GameController.Instance.bombPrefab;
         var bomb = Instantiate(_prefab, nozzle.position, nozzle.rotation);
+        CreateFx();
 
         Vector3 force = CalculateForce();
         bomb.Shoot(force);
 
         _trajectory.HideTrajectory();
+    }
+
+    private void CreateFx()
+    {
+        GameObject _fx = Instantiate(Fx, nozzle.position, nozzle.rotation);
+        Destroy(_fx, 2f);
     }
 
     private void Instance_OnCannonMoved(Vector2 cannonForce)

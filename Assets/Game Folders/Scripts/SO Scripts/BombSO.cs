@@ -6,7 +6,7 @@ public class BombSO : ScriptableObject
 {
     public string bombName;
     public float damage;
-    public float radius;
+    public float explotionRadius;
     public BombEffect fx;
     [Range(0f,100f)] public float criticalChances;
 }

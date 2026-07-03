@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8471641531047454351}
   - component: {fileID: 2744174250788529934}
+  - component: {fileID: 2954134944123814227}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -44,3 +45,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7566865ba3065f45b3e385e66d5686b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentState: 0
+  userData:
+    username: 
+    userId: 
+    userPicture: 
+    level: 0
+  gameData:
+    activeCannon: {fileID: 11400000, guid: 424536a6806c5224e8c15838268d076c, type: 2}
+    activeBomb: {fileID: 11400000, guid: fd0946f1bfc9ae94d96fab58d7f29da3, type: 2}
+    maxHp: 100
+--- !u!114 &2954134944123814227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 858767554882501092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4df77d40fa3c0eb468df2d5df5bdc16b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdsManager
+  interstitialId: ca-app-pub-3105958521704873/8557953340
+  rewardedId: ca-app-pub-3105958521704873/3305626663
+  isTest: 1

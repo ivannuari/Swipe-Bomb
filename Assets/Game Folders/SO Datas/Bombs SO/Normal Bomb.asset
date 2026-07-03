@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
   bombName: Normal
   damage: 2.5
-  radius: 2.5
+  explotionRadius: 3
   fx: 0
   criticalChances: 25

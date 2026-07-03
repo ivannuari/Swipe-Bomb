@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
   bombName: Ice Bomb
   damage: 5
-  radius: 5
+  explotionRadius: 3
   fx: 2
   criticalChances: 50

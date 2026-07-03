@@ -7,7 +7,7 @@ public class Enemy : MonoBehaviour
     public EnemySO enemyData;
 
     [SerializeField] private GameObject hitFx; // fx kena damage (opsional)
-    private float _currentHealth;
+    [SerializeField] private float _currentHealth;
     private bool _isDead;
 
     private NavMeshAgent _agent;
