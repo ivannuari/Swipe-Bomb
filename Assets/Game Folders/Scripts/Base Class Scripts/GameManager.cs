@@ -13,13 +13,25 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameState currentState = GameState.Loader;
 
     [SerializeField] private UserData userData;
+    [SerializeField] private UserEconomy userEconomy;
     [SerializeField] private GameData gameData;
+
+    [SerializeField] private int coin;
+    [SerializeField] private int gem;
+
+    [SerializeField] private int currentCoin;
+    [SerializeField] private int currentGem;
+    
+    private AdsManager _ads;
 
     public delegate void ChangeStateDelegate(GameState newState);
     public event ChangeStateDelegate OnStateChanged;
 
     public delegate void GameStartDelegate();
     public event GameStartDelegate OnGameStarted;
+
+    public delegate void CurrenciesDelegate(CurrenciesType type, int amount);
+    public event CurrenciesDelegate OnCurrenciesUpdated;
 
     private void Awake()
     {
@@ -33,6 +45,8 @@ public class GameManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
+
+        _ads = GetComponent<AdsManager>();
     }
 
     private async void Start()
@@ -59,6 +73,8 @@ public class GameManager : MonoBehaviour
             await CloudSave.SavePublicData(userId, userData);
         }
 
+        userEconomy = new UserEconomy();
+        userEconomy.ConfigureEconomy();
         OnGameStarted?.Invoke();
     }
 
@@ -86,6 +102,29 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public async Task<Sprite> GetSprite(string key)
+    {
+        AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(key);
+        GameObject gambar = await handle.Task;
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            return gambar.GetComponent<Sprite>();
+        }
+        else
+        {
+            Debug.LogError($"Gagal load gambar dengan key: {key}");
+            return null;
+        }
+    }
+
+    public void UpdateBalance(CurrenciesType tipe, int totalAmount)
+    {
+        OnCurrenciesUpdated?.Invoke(tipe, totalAmount);
+    }
+
     public UserData GetUserData() { return userData; }
+    public UserEconomy GetUserEconomy() { return userEconomy; }
     public GameData GetGameData() { return gameData; }
+    public AdsManager GetAds() { return _ads; }
 }

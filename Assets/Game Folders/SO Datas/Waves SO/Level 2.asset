@@ -15,25 +15,25 @@ MonoBehaviour:
   level: 1
   waveDatas:
   - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
-    count: 7
-  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
-    count: 8
-  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
-    count: 9
-  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
     count: 10
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 11
   - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
     count: 12
-  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
-    count: 10
-  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
-    count: 11
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 13
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 14
   - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
     count: 12
   - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
     count: 13
   - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
-    count: 14
+    count: 13
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 13
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 13
   BossData:
     enemyData: {fileID: 11400000, guid: 932c0ab58b0657b4d967232913ce748e, type: 2}
-    count: 3
+    count: 5

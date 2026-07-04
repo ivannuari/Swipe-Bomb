@@ -39,7 +39,12 @@ public class Enemy : MonoBehaviour
     {
         if(key == "Die")
         {
+            GameManager.Instance.GetUserEconomy().AddCurrencies(CurrenciesType.Coin, UnityEngine.Random.Range(0, 3));
             Destroy(gameObject);
+        }
+        if (key == "Boss Die")
+        {
+            GameController.Instance.BossDie();
         }
     }
 
@@ -98,7 +103,7 @@ public class Enemy : MonoBehaviour
     public void SetModifier(int currentLevel, int wavesNumber)
     {
         float speed = enemyData.enemySpeed;
-        float modLevel = Mathf.Lerp(0.25f, 2f, wavesNumber / 10f);
+        float modLevel = Mathf.Lerp(0.25f, 1f, wavesNumber / 10f);
 
         _agent = GetComponent<NavMeshAgent>();
         _agent.speed = speed + modLevel;
@@ -109,6 +114,6 @@ public class Enemy : MonoBehaviour
         float speed = enemyData.enemySpeed;
 
         _agent = GetComponent<NavMeshAgent>();
-        _agent.speed = speed + modLevel;
+        _agent.speed = speed;
     }
 }

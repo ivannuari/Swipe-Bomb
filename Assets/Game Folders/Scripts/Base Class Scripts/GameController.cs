@@ -15,8 +15,11 @@ public class GameController : MonoBehaviour
     [SerializeField] private Enemy[] enemyPrefab;
 
     [SerializeField] private float currentHp;
+    [SerializeField] private float currentBombDamage;
+    [SerializeField] private float currentBombExplotion;
 
     private bool isBossAppear = false;
+    private bool isWin = false;
 
     [SerializeField] private GameObject[] allFxs;
 
@@ -30,6 +33,7 @@ public class GameController : MonoBehaviour
     public event Action<int> OnWavesStarted;
     public event Action<float,float> OnHpUpdated;
     public event Action OnBossAppeared;
+    public event Action OnBossDie;
 
     private void Awake()
     {
@@ -37,6 +41,9 @@ public class GameController : MonoBehaviour
 
         _data = GameManager.Instance.GetGameData();
         if (Instance == null) { Instance = this; }
+
+        currentBombDamage = _data.activeBomb.damage;
+        currentBombExplotion = _data.activeBomb.explotionRadius;
         bombPrefab.SetData(_data.activeBomb);
 
         currentHp = _data.maxHp;
@@ -103,20 +110,22 @@ public class GameController : MonoBehaviour
         OnSwiped?.Invoke(data);
     }
 
+    public void BossDie()
+    {
+        OnBossDie?.Invoke();
+        GameManager.Instance.ChangeState(GameState.EndGame);
+    }
+
     public void MoveCannon(Vector2 forceData)
     {
         OnCannonMoved?.Invoke(forceData);
     }
 
-    public GameObject GetExplotionFx()
-    {
-        return allFxs[0];
-    }
-
-    public void EnemyDie()
-    {
-        enemyCount++;
-    }
+    public bool IsPlayerWin() { return isWin; }
+    public GameObject GetExplotionFx() { return allFxs[0]; }
+    public void EnemyDie() { enemyCount++; }
+    public float GetBombDamage() { return currentBombDamage; }
+    public float GetBombExplotion() {  return currentBombExplotion; }
 }
 
 

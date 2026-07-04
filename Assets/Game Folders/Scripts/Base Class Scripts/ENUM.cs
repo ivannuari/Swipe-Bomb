@@ -4,7 +4,8 @@
     Menu,
     Setting,
     Quit,
-    Game
+    Game,
+    EndGame
 }
 
 public enum PageName
@@ -12,11 +13,27 @@ public enum PageName
     Loader,
     Menu, 
     Setting,
-    Game
+    Game,
+    EndGame
 }
 
 public enum AdsCondition
 {
     DoubleReward,
     FreeGift
+}
+
+public enum UpgradeCardType
+{
+    Damage,
+    Explotion,
+    Ice,
+    Fire
+}
+
+public enum CurrenciesType
+{
+    Coin,
+    Gem,
+    Item
 }

@@ -1,7 +1,15 @@
+using System;
 using UnityEngine;
 
 public class CanvasManager : MonoBehaviour
 {
+    private Page[] allPages;
+
+    private void Awake()
+    {
+        allPages = GetComponentsInChildren<Page>(true);
+    }
+
     private void Start()
     {
         GameManager.Instance.OnStateChanged += Instance_OnStateChanged;
@@ -19,18 +27,30 @@ public class CanvasManager : MonoBehaviour
             case GameState.Loader:
                 break;
             case GameState.Menu:
+                OpenPage(PageName.Menu);
                 break;
             case GameState.Setting:
+                OpenPage(PageName.Setting);
                 break;
             case GameState.Quit:
                 break;
             case GameState.Game:
+                OpenPage(PageName.Game);
+                break;
+            case GameState.EndGame:
+                OpenPage(PageName.EndGame);
                 break;
         }
     }
 
     private void OpenPage(PageName pageName)
     {
+        foreach (var p in allPages)
+        {
+            p.ClosePage();
+        }
 
+        var _findPage = Array.Find(allPages, x => x.pageName == pageName);
+        if(_findPage != null) { _findPage.gameObject.SetActive(true); }
     }
 }

@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49a136182b1c00243af72523726f2603, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemyData: {fileID: 11400000, guid: 3eba6f68a75a4054da11b514fbbb83ab, type: 2}
+  enemyData: {fileID: 11400000, guid: 96ff0dd03894f644093dbc3b24140813, type: 2}
   hitFx: {fileID: 0}
   _currentHealth: 0
 --- !u!195 &9130370358546653555

@@ -33,15 +33,16 @@ public class Bomb : MonoBehaviour
 
     private void Explode()
     {
+        GameController _controller = GameController.Instance;
         Instantiate(GameController.Instance.GetExplotionFx(), transform.position, Quaternion.identity);
 
-        Collider[] hitEnemies = Physics.OverlapSphere(transform.position, data.explotionRadius, enemyLayer);
+        Collider[] hitEnemies = Physics.OverlapSphere(transform.position, _controller.GetBombExplotion(), enemyLayer);
         foreach (Collider hit in hitEnemies)
         {
             Enemy enemy = hit.GetComponent<Enemy>();
             if (enemy != null)
             {
-                enemy.TakeDamage(data.damage, transform.position);
+                enemy.TakeDamage(_controller.GetBombDamage(), transform.position);
             }
         }
 

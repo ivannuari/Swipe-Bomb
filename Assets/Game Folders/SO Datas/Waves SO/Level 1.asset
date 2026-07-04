@@ -35,5 +35,5 @@ MonoBehaviour:
   - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
     count: 14
   BossData:
-    enemyData: {fileID: 11400000, guid: 932c0ab58b0657b4d967232913ce748e, type: 2}
-    count: 1
+    enemyData: {fileID: 11400000, guid: cbeb7d96f6f1fe442b293803fd7c8d27, type: 2}
+    count: 2
