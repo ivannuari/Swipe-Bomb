@@ -16,18 +16,25 @@ public class GameController : MonoBehaviour
 
     [SerializeField] private float currentHp;
 
+    private bool isBossAppear = false;
+
     [SerializeField] private GameObject[] allFxs;
 
     [SerializeField] private int wavesNumber = 0;
     [SerializeField] private int enemyCount = 0;
 
+    private WavesHandler wavesHandler;
+
     public event Action<SwipeData> OnSwiped;
     public event Action<Vector2> OnCannonMoved;
     public event Action<int> OnWavesStarted;
     public event Action<float,float> OnHpUpdated;
+    public event Action OnBossAppeared;
 
     private void Awake()
     {
+        wavesHandler = GetComponent<WavesHandler>();
+
         _data = GameManager.Instance.GetGameData();
         if (Instance == null) { Instance = this; }
         bombPrefab.SetData(_data.activeBomb);
@@ -42,17 +49,46 @@ public class GameController : MonoBehaviour
         OnHpUpdated?.Invoke(currentHp, _data.maxHp);
     }
 
-    private void StartWaves()
+    private async void StartWaves()
     {
-        wavesNumber++;
-
-        Enemy randEnemy = enemyPrefab[UnityEngine.Random.Range(0, enemyPrefab.Length)];
-        for (int i = 0; i < wavesNumber + 10; i++)
+        if (isBossAppear) 
         {
-            Enemy e = Instantiate(randEnemy, enemySpawnerPosition.position, Quaternion.identity);
+            //end game
+            return;
         }
 
-        OnWavesStarted?.Invoke(wavesNumber);
+        wavesNumber++;
+
+        var _waves = wavesHandler.GetWavesLevel(_data.currentLevel);
+
+        if (wavesNumber < 10)
+        {
+            var _wavesSO = _waves.waveData.waveDatas[wavesNumber - 1];
+            string _enemyKey = _wavesSO.enemyData.enemyPath;
+
+            Enemy _enemyPrefab = await GameManager.Instance.GetEnemy(_enemyKey);
+
+            for (int i = 0; i < _wavesSO.count; i++)
+            {
+                Enemy e = Instantiate(_enemyPrefab, enemySpawnerPosition.position, Quaternion.identity);
+                e.SetModifier(_data.currentLevel, wavesNumber);
+            }
+
+            OnWavesStarted?.Invoke(wavesNumber);
+        }
+        else
+        {
+            var _bossSO = _waves.waveData.BossData;
+            string _bossKey = _bossSO.enemyData.enemyPath;
+
+            Enemy _bossPrefab = await GameManager.Instance.GetEnemy(_bossKey);
+            Enemy e = Instantiate(_bossPrefab, enemySpawnerPosition.position, Quaternion.identity);
+            e.SetBoss();
+
+            isBossAppear = true;
+            OnBossAppeared?.Invoke();
+        }
+
         StartCoroutine(NextWaves());
     }
 

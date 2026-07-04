@@ -5,6 +5,7 @@ public class EnemySO : ScriptableObject
 {
     public EnemyType enemyType;
     public string enemyName;
+    public string enemyPath;
     public int enemyLevel;
     public int enemyHp;
 
@@ -15,5 +16,6 @@ public class EnemySO : ScriptableObject
 public enum EnemyType
 {
     Minion,
+    MidBoss,
     Boss
 }

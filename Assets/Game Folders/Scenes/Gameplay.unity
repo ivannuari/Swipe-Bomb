@@ -25278,10 +25278,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WavesHandler
   waveDatas:
-  - enemyData: {fileID: 0}
-    count: 0
-  - enemyData: {fileID: 0}
-    count: 0
+  - level: 1
+    waveData: {fileID: 11400000, guid: 2d695d7b186aa4c4fa56db2c97d9ffae, type: 2}
+  - level: 2
+    waveData: {fileID: 11400000, guid: 72673ccaa45318a4b92a9407175c72b7, type: 2}
 --- !u!1001 &1142624126
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37459,6 +37459,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 408292135132378057, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 408292135132378057, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 408292135132378057, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 408292135132378057, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 655649851487004975, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -37474,6 +37490,22 @@ PrefabInstance:
     - target: {fileID: 1426833900596121881, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_Name
       value: Game Page
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015054516537554009, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015054516537554009, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015054516537554009, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015054516537554009, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4334314235579479591, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_AnchorMax.y

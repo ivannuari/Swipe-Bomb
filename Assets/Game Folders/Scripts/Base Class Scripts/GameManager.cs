@@ -1,7 +1,10 @@
 using System;
+using System.Threading.Tasks;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class GameManager : MonoBehaviour
 {
@@ -65,6 +68,22 @@ public class GameManager : MonoBehaviour
         currentState = newState;
 
         OnStateChanged?.Invoke(currentState);
+    }
+
+    public async Task<Enemy> GetEnemy(string key)
+    {
+        AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(key);
+        GameObject enemy = await handle.Task;
+
+        if (handle.Status == AsyncOperationStatus.Succeeded)
+        {
+            return enemy.GetComponent<Enemy>();
+        }
+        else
+        {
+            Debug.LogError($"Gagal load asset dengan key: {key}");
+            return null;
+        }
     }
 
     public UserData GetUserData() { return userData; }

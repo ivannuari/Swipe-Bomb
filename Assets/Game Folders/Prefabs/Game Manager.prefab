@@ -54,6 +54,7 @@ MonoBehaviour:
   gameData:
     activeCannon: {fileID: 11400000, guid: 424536a6806c5224e8c15838268d076c, type: 2}
     activeBomb: {fileID: 11400000, guid: fd0946f1bfc9ae94d96fab58d7f29da3, type: 2}
+    currentLevel: 1
     maxHp: 100
 --- !u!114 &2954134944123814227
 MonoBehaviour:

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b69f8d94bcfbbb142b4169e818eab22d, type: 3}
+  m_Name: Level 2
+  m_EditorClassIdentifier: Assembly-CSharp::WavesSO
+  level: 1
+  waveDatas:
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 7
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 8
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 9
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 10
+  - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+    count: 12
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 10
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 11
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 12
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 13
+  - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+    count: 14
+  BossData:
+    enemyData: {fileID: 11400000, guid: 932c0ab58b0657b4d967232913ce748e, type: 2}
+    count: 3

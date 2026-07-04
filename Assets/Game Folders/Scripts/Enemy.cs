@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.AI;
@@ -14,18 +15,18 @@ public class Enemy : MonoBehaviour
     private Animator _animator;
     private AnimationListener _listener;
 
-    private void Start()
+    private void Awake()
     {
         _animator = GetComponentInChildren<Animator>();
         _listener = GetComponentInChildren<AnimationListener>();
-
         _agent = GetComponent<NavMeshAgent>();
-        _agent.speed = enemyData.enemySpeed;
+    }
 
-        _agent.SetDestination(Vector3.zero);
-
+    private void Start()
+    {
         _listener.OnAnimationPlayed += _listener_OnAnimationPlayed;
 
+        _agent.SetDestination(Vector3.zero);
         _currentHealth = enemyData.enemyHp;
     }
 
@@ -92,5 +93,22 @@ public class Enemy : MonoBehaviour
         _animator.Play("Die");
 
         GameController.Instance.EnemyDie();
+    }
+
+    public void SetModifier(int currentLevel, int wavesNumber)
+    {
+        float speed = enemyData.enemySpeed;
+        float modLevel = Mathf.Lerp(0.25f, 2f, wavesNumber / 10f);
+
+        _agent = GetComponent<NavMeshAgent>();
+        _agent.speed = speed + modLevel;
+    }
+
+    public void SetBoss()
+    {
+        float speed = enemyData.enemySpeed;
+
+        _agent = GetComponent<NavMeshAgent>();
+        _agent.speed = speed + modLevel;
     }
 }
