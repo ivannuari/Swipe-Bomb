@@ -68,7 +68,7 @@ public class GameController : MonoBehaviour
 
         var _waves = wavesHandler.GetWavesLevel(_data.currentLevel);
 
-        if (wavesNumber < 10)
+        if (wavesNumber < 11)
         {
             var _wavesSO = _waves.waveData.waveDatas[wavesNumber - 1];
             string _enemyKey = _wavesSO.enemyData.enemyPath;

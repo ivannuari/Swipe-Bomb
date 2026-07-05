@@ -13,6 +13,8 @@ public class MenuPage : Page
     [SerializeField] private Button eventButton;
     [SerializeField] private Button profileButton;
 
+    [SerializeField] private Button dailyLoginButton;
+
     protected override void Start()
     {
         base.Start();

@@ -1,7 +1,5 @@
-using System;
 using System.Threading.Tasks;
 using Unity.Services.Authentication;
-using Unity.Services.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -29,6 +27,9 @@ public class GameManager : MonoBehaviour
 
     public delegate void GameStartDelegate();
     public event GameStartDelegate OnGameStarted;
+
+    public delegate void UserDataDelegate(UserData data);
+    public event UserDataDelegate OnUserDataUpdated;
 
     public delegate void CurrenciesDelegate(CurrenciesType type, int amount);
     public event CurrenciesDelegate OnCurrenciesUpdated;
@@ -84,6 +85,14 @@ public class GameManager : MonoBehaviour
         currentState = newState;
 
         OnStateChanged?.Invoke(currentState);
+    }
+
+    public async void ChangeUsername(string newName)
+    {
+        userData.username = newName;
+        await CloudSave.SavePublicData(userData.userId, userData);
+
+        OnUserDataUpdated?.Invoke(userData);
     }
 
     public async Task<Enemy> GetEnemy(string key)

@@ -20,7 +20,8 @@ public enum PageName
 public enum AdsCondition
 {
     DoubleReward,
-    FreeGift
+    FreeGift,
+    ChangeName
 }
 
 public enum UpgradeCardType
@@ -36,4 +37,10 @@ public enum CurrenciesType
     Coin,
     Gem,
     Item
+}
+
+public enum WidgetName
+{
+    DailyReward,
+    Profile
 }

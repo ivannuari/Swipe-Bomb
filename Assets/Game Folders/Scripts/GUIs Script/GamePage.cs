@@ -17,8 +17,6 @@ public class GamePage : Page
         GameController.Instance.OnHpUpdated += Instance_OnHpUpdated;
     }
 
-    
-
     private void OnDestroy()
     {
         GameController.Instance.OnWavesStarted -= Instance_OnWavesStarted;
