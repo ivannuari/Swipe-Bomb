@@ -7,11 +7,7 @@ public class MenuPage : Page
 {
     [SerializeField] private Button playButton;
 
-    [SerializeField] private Button homeButton;
-    [SerializeField] private Button mapsButton;
-    [SerializeField] private Button battleButton;
-    [SerializeField] private Button eventButton;
-    [SerializeField] private Button profileButton;
+    [SerializeField] private Toggle homeToggle;
 
     [SerializeField] private Button dailyLoginButton;
 

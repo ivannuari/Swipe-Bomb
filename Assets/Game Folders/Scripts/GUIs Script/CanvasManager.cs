@@ -29,8 +29,8 @@ public class CanvasManager : MonoBehaviour
             case GameState.Menu:
                 OpenPage(PageName.Menu);
                 break;
-            case GameState.Setting:
-                OpenPage(PageName.Setting);
+            case GameState.Options:
+                OpenPage(PageName.Options);
                 break;
             case GameState.Quit:
                 break;
@@ -39,6 +39,15 @@ public class CanvasManager : MonoBehaviour
                 break;
             case GameState.EndGame:
                 OpenPage(PageName.EndGame);
+                break;
+            case GameState.Shop:
+                OpenPage(PageName.Shop);
+                break;
+            case GameState.Maps:
+                OpenPage(PageName.Maps);
+                break;
+            case GameState.Ranking:
+                OpenPage(PageName.Ranking);
                 break;
         }
     }

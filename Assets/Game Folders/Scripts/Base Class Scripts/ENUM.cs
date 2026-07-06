@@ -2,19 +2,25 @@
 {
     Loader,
     Menu,
-    Setting,
+    Options,
     Quit,
     Game,
-    EndGame
+    EndGame,
+    Shop,
+    Maps,
+    Ranking
 }
 
 public enum PageName
 {
     Loader,
     Menu, 
-    Setting,
+    Options,
     Game,
-    EndGame
+    EndGame,
+    Shop,
+    Maps,
+    Ranking
 }
 
 public enum AdsCondition
