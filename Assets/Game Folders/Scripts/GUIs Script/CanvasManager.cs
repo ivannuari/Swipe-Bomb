@@ -4,15 +4,28 @@ using UnityEngine;
 public class CanvasManager : MonoBehaviour
 {
     private Page[] allPages;
+    private Widget[] allWidgets;
 
     private void Awake()
     {
         allPages = GetComponentsInChildren<Page>(true);
+        allWidgets = GetComponentsInChildren<Widget>(true);
     }
 
     private void Start()
     {
         GameManager.Instance.OnStateChanged += Instance_OnStateChanged;
+        GameManager.Instance.OnWidgetOpened += Instance_OnWidgetOpened;
+    }
+
+    private void Instance_OnWidgetOpened(WidgetName widgetName, object T)
+    {
+        var _findWidget = Array.Find(allWidgets, x => x.widgetName == widgetName);
+        if (_findWidget != null) 
+        {
+            _findWidget.gameObject.SetActive(true); 
+            _findWidget.SetupWidget(T);
+        }
     }
 
     private void OnDestroy()

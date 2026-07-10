@@ -33,7 +33,7 @@ RectTransform:
   m_Father: {fileID: 6204085219221567397}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.43, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -190,7 +190,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -100}
-  m_SizeDelta: {x: -100, y: 0}
+  m_SizeDelta: {x: -100, y: 505}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &2307311167464332957
 CanvasRenderer:
@@ -584,10 +584,10 @@ RectTransform:
   - {fileID: 9047808794117937826}
   m_Father: {fileID: 5234637197450712161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 150}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 490, y: -395}
+  m_SizeDelta: {x: 880, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2098664314793371001
 GameObject:
@@ -1182,10 +1182,10 @@ RectTransform:
   - {fileID: 606726082642858741}
   m_Father: {fileID: 5234637197450712161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 150}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 490, y: -95}
+  m_SizeDelta: {x: 880, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3577800109280095875
 GameObject:
@@ -1357,10 +1357,10 @@ RectTransform:
   - {fileID: 8783140585191779686}
   m_Father: {fileID: 5234637197450712161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 150}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 490, y: -245}
+  m_SizeDelta: {x: 880, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4145790092815023152
 GameObject:
@@ -1823,8 +1823,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 6137318113722562776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.43, y: 0}
+  m_AnchorMax: {x: 0.43, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 70, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1898,8 +1898,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 8892681198661911690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.43, y: 0}
+  m_AnchorMax: {x: 0.43, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 70, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1974,7 +1974,7 @@ RectTransform:
   m_Father: {fileID: 8534913233107025724}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.43, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2566,14 +2566,14 @@ GameObject:
   m_Component:
   - component: {fileID: 781038048109602428}
   - component: {fileID: 8712318879519835353}
-  - component: {fileID: 5994367714432129393}
+  - component: {fileID: 6254534639054870450}
   m_Layer: 5
   m_Name: Options Page
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &781038048109602428
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2602,7 +2602,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8471017074607435398}
   m_CullTransparentMesh: 1
---- !u!114 &5994367714432129393
+--- !u!114 &6254534639054870450
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2611,9 +2611,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8471017074607435398}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 262538c104179e44e8ac8baf2ad9a623, type: 3}
+  m_Script: {fileID: 11500000, guid: f847502356e11c24c9779af2dcdfbb1b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RankingPage
+  m_EditorClassIdentifier: Assembly-CSharp::OptionPage
   pageName: 2
 --- !u!1 &8828020414188994370
 GameObject:

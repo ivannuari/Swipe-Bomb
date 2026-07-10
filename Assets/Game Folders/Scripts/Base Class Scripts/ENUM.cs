@@ -8,7 +8,8 @@
     EndGame,
     Shop,
     Maps,
-    Ranking
+    Ranking,
+    Quest
 }
 
 public enum PageName
@@ -20,7 +21,8 @@ public enum PageName
     EndGame,
     Shop,
     Maps,
-    Ranking
+    Ranking,
+    Quest
 }
 
 public enum AdsCondition

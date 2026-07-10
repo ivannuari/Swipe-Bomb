@@ -9,6 +9,11 @@ public class Widget : MonoBehaviour
 
     }
 
+    public void SetupWidget(object T)
+    {
+
+    }
+
     public virtual void CloseWidget()
     {
         gameObject.SetActive(false);

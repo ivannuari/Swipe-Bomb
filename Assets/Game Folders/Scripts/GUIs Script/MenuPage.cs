@@ -6,8 +6,7 @@ using UnityEngine.UI;
 public class MenuPage : Page
 {
     [SerializeField] private Button playButton;
-
-    [SerializeField] private Toggle homeToggle;
+    [SerializeField] private Button profileButton;
 
     [SerializeField] private Button dailyLoginButton;
 
@@ -16,6 +15,8 @@ public class MenuPage : Page
         base.Start();
 
         playButton.onClick.AddListener(() => { PlayGame(); });
+        profileButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.Profile, null));
+        dailyLoginButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.DailyReward, null));
     }
 
     private void PlayGame()

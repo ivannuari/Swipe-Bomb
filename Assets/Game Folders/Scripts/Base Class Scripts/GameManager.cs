@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Unity.Services.Authentication;
 using UnityEngine;
@@ -33,6 +34,8 @@ public class GameManager : MonoBehaviour
 
     public delegate void CurrenciesDelegate(CurrenciesType type, int amount);
     public event CurrenciesDelegate OnCurrenciesUpdated;
+
+    public event Action<WidgetName,object> OnWidgetOpened;
 
     private void Awake()
     {
@@ -85,6 +88,11 @@ public class GameManager : MonoBehaviour
         currentState = newState;
 
         OnStateChanged?.Invoke(currentState);
+    }
+
+    public void ShowWidget(WidgetName widgetName,object T)
+    {
+        OnWidgetOpened?.Invoke(widgetName, T);
     }
 
     public async void ChangeUsername(string newName)
