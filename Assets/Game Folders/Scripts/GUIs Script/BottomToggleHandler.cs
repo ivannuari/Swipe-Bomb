@@ -7,7 +7,7 @@ public class BottomToggleHandler : MonoBehaviour
     [SerializeField] private Toggle mapsToggle;
     [SerializeField] private Toggle menuToggle;
     [SerializeField] private Toggle rankingToggle;
-    [SerializeField] private Toggle optionsToggle;
+    [SerializeField] private Toggle questToggle;
 
     private void Start()
     {
@@ -15,7 +15,7 @@ public class BottomToggleHandler : MonoBehaviour
         mapsToggle.onValueChanged.AddListener((isOn)=> { ShowPanel(isOn, GameState.Maps); });
         menuToggle.onValueChanged.AddListener((isOn)=> { ShowPanel(isOn, GameState.Menu); });
         rankingToggle.onValueChanged.AddListener((isOn)=> { ShowPanel(isOn, GameState.Ranking); });
-        optionsToggle.onValueChanged.AddListener((isOn)=> { ShowPanel(isOn, GameState.Options); });
+        questToggle.onValueChanged.AddListener((isOn)=> { ShowPanel(isOn, GameState.Quest); });
     }
 
     private void ShowPanel(bool isOn, GameState state)

@@ -1,5 +1,3 @@
-using System;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +8,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject hitFx; // fx kena damage (opsional)
     [SerializeField] private float _currentHealth;
     private bool _isDead;
+
+    [SerializeField] private float attackRange;
+    [SerializeField] private LayerMask playerMask;
 
     private NavMeshAgent _agent;
     private Animator _animator;
@@ -51,6 +52,17 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         _animator.SetFloat("Move", _agent.velocity.magnitude);
+
+        Collider[] hitPlayer = Physics.OverlapSphere(transform.position, attackRange, playerMask);
+        foreach (Collider hit in hitPlayer)
+        {
+            Cannon _cannon = hit.GetComponent<Cannon>();
+            if (_cannon != null)
+            {
+                GameController.Instance.TakeDamage(enemyData.enemyDamage);
+                Destroy(gameObject);
+            }
+        }
     }
 
     public async void TakeDamage(float damage, Vector3 explosionPosition)
@@ -115,5 +127,10 @@ public class Enemy : MonoBehaviour
 
         _agent = GetComponent<NavMeshAgent>();
         _agent.speed = speed;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

@@ -50,6 +50,10 @@ MonoBehaviour:
   enemyData: {fileID: 11400000, guid: 79f881260675e944685242bce1443b1f, type: 2}
   hitFx: {fileID: 0}
   _currentHealth: 0
+  attackRange: 3
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!195 &2400966939012793927
 NavMeshAgent:
   m_ObjectHideFlags: 0

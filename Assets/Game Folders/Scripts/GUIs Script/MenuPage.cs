@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -7,6 +8,14 @@ public class MenuPage : Page
 {
     [SerializeField] private Button playButton;
     [SerializeField] private Button profileButton;
+
+    [SerializeField] private StageSO activeStage;
+    private int stageIndex = 0;
+
+    [SerializeField] private TMP_Text stageName;
+    [SerializeField] private GameObject stageLock;
+    [SerializeField] private Button leftButton;
+    [SerializeField] private Button rightButton;
 
     [SerializeField] private Button dailyLoginButton;
 
@@ -17,6 +26,34 @@ public class MenuPage : Page
         playButton.onClick.AddListener(() => { PlayGame(); });
         profileButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.Profile, null));
         dailyLoginButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.DailyReward, null));
+
+        leftButton.onClick.AddListener(() => ChangeStage(false));
+        rightButton.onClick.AddListener(() => ChangeStage(true));
+
+        SetupStage();
+    }
+
+    private void ChangeStage(bool isRight)
+    {
+        if (isRight) 
+        {
+            stageIndex++;
+            if(stageIndex > 2) { stageIndex = 0; }
+        }
+        else
+        {
+            stageIndex--;
+            if(stageIndex < 0) { stageIndex = 2; }
+        }
+
+        SetupStage();
+    }
+
+    private void SetupStage()
+    {
+        activeStage = GameManager.Instance.GetStageByIndex(stageIndex);
+        stageName.text = activeStage.name;
+        stageLock.SetActive(activeStage.isLocked);
     }
 
     private void PlayGame()

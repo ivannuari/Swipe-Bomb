@@ -51,11 +51,18 @@ MonoBehaviour:
     userId: 
     userPicture: 
     level: 0
+  userEconomy:
+    coin: 0
+    gem: 0
   gameData:
     activeCannon: {fileID: 11400000, guid: 424536a6806c5224e8c15838268d076c, type: 2}
     activeBomb: {fileID: 11400000, guid: fd0946f1bfc9ae94d96fab58d7f29da3, type: 2}
     currentLevel: 1
     maxHp: 100
+  allStages:
+  - {fileID: 11400000, guid: 43f0144b60b345745b0ccaed06730976, type: 2}
+  - {fileID: 11400000, guid: 2418eab0b9d43724196b42bb4cc19f2a, type: 2}
+  - {fileID: 11400000, guid: b6145688422d3374fa3ccdc8cb230839, type: 2}
 --- !u!114 &2954134944123814227
 MonoBehaviour:
   m_ObjectHideFlags: 0

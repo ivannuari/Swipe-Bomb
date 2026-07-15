@@ -126,6 +126,17 @@ public class GameController : MonoBehaviour
     public void EnemyDie() { enemyCount++; }
     public float GetBombDamage() { return currentBombDamage; }
     public float GetBombExplotion() {  return currentBombExplotion; }
+
+    public void UpgradeDamage()
+    {
+        
+    }
+
+    public void TakeDamage(int enemyDamage)
+    {
+        currentHp -= enemyDamage;
+        OnHpUpdated?.Invoke(currentHp, _data.maxHp);
+    }
 }
 
 

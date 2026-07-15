@@ -837,6 +837,7 @@ GameObject:
   - component: {fileID: 2182657713410067945}
   - component: {fileID: 7530838291175076771}
   - component: {fileID: 52864220718651493}
+  - component: {fileID: 6375797219360979663}
   m_Layer: 5
   m_Name: Game Page
   m_TagString: Untagged
@@ -912,6 +913,23 @@ MonoBehaviour:
     endPos: {x: 0, y: 0}
     distance: 0
     normalizedX: 0
+--- !u!114 &6375797219360979663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426833900596121881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da865999428da1e4cbd7f1bc7e53729e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  allCards:
+  - {fileID: 442609175527058767}
+  - {fileID: 4207120713886305206}
+  - {fileID: 63008905472026254}
+  - {fileID: 2904615047126329025}
 --- !u!1 &1558440166549737876
 GameObject:
   m_ObjectHideFlags: 0

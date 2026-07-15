@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 279254028833231697}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Nozzle
   m_TagString: Untagged
   m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 1947559230784684007}
   - component: {fileID: 5017286789070746379}
   - component: {fileID: 6737661476261850170}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Trajectory lines
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -206,7 +206,7 @@ GameObject:
   - component: {fileID: 7691094373146820856}
   - component: {fileID: 4705437329061131565}
   - component: {fileID: 8589898998976071294}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -319,7 +319,7 @@ GameObject:
   - component: {fileID: 2511553929469804538}
   - component: {fileID: 6408621331820103151}
   - component: {fileID: 7721869931387769402}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Plane (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -468,9 +468,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6443367269321174935, guid: 096a819308f1eea4993b80f9a77c0869, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -158872068978249544, guid: 096a819308f1eea4993b80f9a77c0869, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 096a819308f1eea4993b80f9a77c0869, type: 3}
       propertyPath: m_Name
       value: Blue Cannon
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 096a819308f1eea4993b80f9a77c0869, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 096a819308f1eea4993b80f9a77c0869, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -522,6 +538,7 @@ MonoBehaviour:
   nozzle: {fileID: 279254028833231697}
   turretTransform: {fileID: 2284596642742883509}
   barrelTransform: {fileID: 2672668943251090506}
+  Fx: {fileID: 2427786012956944610, guid: da0de216ad60c5d46a6b049d61961615, type: 3}
   forwardForce: 15
   upwardForce: 4
 --- !u!4 &8709354551017039757 stripped

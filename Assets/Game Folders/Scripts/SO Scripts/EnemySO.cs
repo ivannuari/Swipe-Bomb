@@ -8,6 +8,7 @@ public class EnemySO : ScriptableObject
     public string enemyPath;
     public int enemyLevel;
     public int enemyHp;
+    public int enemyDamage;
 
     [Range(0.85f,3f)] public float enemySpeed;
     [Range(0.2f,5f)] public float enemyReactionTime;

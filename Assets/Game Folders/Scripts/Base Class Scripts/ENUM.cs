@@ -50,5 +50,14 @@ public enum CurrenciesType
 public enum WidgetName
 {
     DailyReward,
-    Profile
+    Profile,
+    CannonCollection,
+    BombCollection
+}
+
+public enum RewardDayStatus
+{
+    Claimed,    // sudah diklaim
+    Claimable,  // bisa diklaim sekarang
+    Locked      // belum bisa, harus tunggu hari berikutnya
 }

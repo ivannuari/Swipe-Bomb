@@ -15,11 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UserEconomy userEconomy;
     [SerializeField] private GameData gameData;
 
-    [SerializeField] private int coin;
-    [SerializeField] private int gem;
-
-    [SerializeField] private int currentCoin;
-    [SerializeField] private int currentGem;
+    [SerializeField] private StageSO[] allStages;
     
     private AdsManager _ads;
 
@@ -101,6 +97,11 @@ public class GameManager : MonoBehaviour
         await CloudSave.SavePublicData(userData.userId, userData);
 
         OnUserDataUpdated?.Invoke(userData);
+    }
+
+    public StageSO GetStageByIndex(int stageIndex)
+    {
+        return allStages[stageIndex];
     }
 
     public async Task<Enemy> GetEnemy(string key)
