@@ -9,6 +9,9 @@ public class MenuPage : Page
     [SerializeField] private Button playButton;
     [SerializeField] private Button profileButton;
 
+    [SerializeField] private Button bombCollectionButton;
+    [SerializeField] private Button cannonCollectionButton;
+
     [SerializeField] private StageSO activeStage;
     private int stageIndex = 0;
 
@@ -26,6 +29,9 @@ public class MenuPage : Page
         playButton.onClick.AddListener(() => { PlayGame(); });
         profileButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.Profile, null));
         dailyLoginButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.DailyReward, null));
+
+        bombCollectionButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.BombCollection, null));
+        cannonCollectionButton.onClick.AddListener(() => GameManager.Instance.ShowWidget(WidgetName.CannonCollection, null));
 
         leftButton.onClick.AddListener(() => ChangeStage(false));
         rightButton.onClick.AddListener(() => ChangeStage(true));

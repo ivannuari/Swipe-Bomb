@@ -64,4 +64,9 @@ public class Cannon : MonoBehaviour
 
         return dir;
     }
+
+    public void TakeDamage(int enemyDamage)
+    {
+        GameController.Instance.TakeDamage(enemyDamage);
+    }
 }

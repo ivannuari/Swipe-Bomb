@@ -62,6 +62,9 @@ public class CanvasManager : MonoBehaviour
             case GameState.Ranking:
                 OpenPage(PageName.Ranking);
                 break;
+            case GameState.Quest:
+                OpenPage(PageName.Quest);
+                break;
         }
     }
 

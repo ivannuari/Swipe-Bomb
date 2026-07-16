@@ -59,7 +59,7 @@ public class Enemy : MonoBehaviour
             Cannon _cannon = hit.GetComponent<Cannon>();
             if (_cannon != null)
             {
-                GameController.Instance.TakeDamage(enemyData.enemyDamage);
+                _cannon.TakeDamage(enemyData.enemyDamage);
                 Destroy(gameObject);
             }
         }
