@@ -1207,7 +1207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProfileWidget
   widgetName: 1
-  closeButton: {fileID: 0}
+  closeButton: {fileID: 5492584905984006655}
   usernameInputfield: {fileID: 6720584078755803111}
 --- !u!1 &7834409180970028613
 GameObject:

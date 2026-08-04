@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 
 public class GameController : MonoBehaviour
@@ -126,6 +125,7 @@ public class GameController : MonoBehaviour
     public void EnemyDie() { enemyCount++; }
     public float GetBombDamage() { return currentBombDamage; }
     public float GetBombExplotion() {  return currentBombExplotion; }
+
 
     public void UpgradeDamage()
     {

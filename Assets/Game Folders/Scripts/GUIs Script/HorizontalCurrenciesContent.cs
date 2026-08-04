@@ -11,15 +11,22 @@ public class HorizontalCurrenciesContent : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnCurrenciesUpdated += Instance_OnCurrenciesUpdated;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnCurrenciesUpdated += Instance_OnCurrenciesUpdated;
+            
+            UserEconomy _eco = GameManager.Instance.GetUserEconomy();
+            UpdateCurrencies(_eco.coin, _eco.gem);
+        }
 
-        UserEconomy _eco = GameManager.Instance.GetUserEconomy();
-        UpdateCurrencies(_eco.coin, _eco.gem);
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.OnCurrenciesUpdated -= Instance_OnCurrenciesUpdated;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnCurrenciesUpdated -= Instance_OnCurrenciesUpdated;
+        }
     }
 
     private void Instance_OnCurrenciesUpdated(CurrenciesType type, int totalAmount)

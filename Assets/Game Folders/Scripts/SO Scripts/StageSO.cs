@@ -16,5 +16,7 @@ public class StageSO : ScriptableObject
         public string levelName;
         public int level;
         public bool isLocked;
+        public WaveData[] waveDatas;
+        public WaveData BossData;
     }
 }

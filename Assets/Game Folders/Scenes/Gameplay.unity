@@ -26459,10 +26459,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WavesHandler
   waveDatas:
-  - level: 1
-    waveData: {fileID: 11400000, guid: 2d695d7b186aa4c4fa56db2c97d9ffae, type: 2}
-  - level: 2
-    waveData: {fileID: 11400000, guid: 72673ccaa45318a4b92a9407175c72b7, type: 2}
+  - {fileID: 11400000, guid: 43f0144b60b345745b0ccaed06730976, type: 2}
+  - {fileID: 11400000, guid: 2418eab0b9d43724196b42bb4cc19f2a, type: 2}
+  - {fileID: 11400000, guid: b6145688422d3374fa3ccdc8cb230839, type: 2}
 --- !u!114 &1140995257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39465,15 +39464,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4802837511199619636, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_Color.b
-      value: 0.7735849
+      value: 0.3962264
       objectReference: {fileID: 0}
     - target: {fileID: 4802837511199619636, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_Color.g
-      value: 0.29871085
+      value: 0.3962264
       objectReference: {fileID: 0}
     - target: {fileID: 4802837511199619636, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_Color.r
-      value: 0
+      value: 0.3962264
       objectReference: {fileID: 0}
     - target: {fileID: 5740692747554295175, guid: 59a0bca9ad1888e4ab1df6acb938db95, type: 3}
       propertyPath: m_SizeDelta.x

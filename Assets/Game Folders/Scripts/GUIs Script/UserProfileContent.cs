@@ -10,15 +10,21 @@ public class UserProfileContent : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnUserDataUpdated += Instance_OnUserDataUpdated;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnUserDataUpdated += Instance_OnUserDataUpdated;
 
-        var data = GameManager.Instance.GetUserData();
-        Instance_OnUserDataUpdated(data);
+            var data = GameManager.Instance.GetUserData();
+            Instance_OnUserDataUpdated(data);
+        }
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.OnUserDataUpdated -= Instance_OnUserDataUpdated;
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.OnUserDataUpdated -= Instance_OnUserDataUpdated;
+        }
     }
 
     private void Instance_OnUserDataUpdated(UserData data)
