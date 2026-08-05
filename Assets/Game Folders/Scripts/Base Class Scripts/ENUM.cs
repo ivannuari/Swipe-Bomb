@@ -61,3 +61,13 @@ public enum RewardDayStatus
     Claimable,  // bisa diklaim sekarang
     Locked      // belum bisa, harus tunggu hari berikutnya
 }
+
+public enum QuestType
+{
+    KillMonster,
+    CollectCoin,
+    WinMatch,
+    OpenLocker,
+    UseSkill,
+    PlayMatch
+}

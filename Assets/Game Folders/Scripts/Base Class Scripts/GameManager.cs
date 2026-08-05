@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private StageSO[] allStages;
     
     private AdsManager _ads;
+    private QuestManager _quest;
 
     public delegate void ChangeStateDelegate(GameState newState);
     public event ChangeStateDelegate OnStateChanged;
@@ -31,7 +32,7 @@ public class GameManager : MonoBehaviour
     public delegate void CurrenciesDelegate(CurrenciesType type, int amount);
     public event CurrenciesDelegate OnCurrenciesUpdated;
 
-    public event Action<WidgetName,object> OnWidgetOpened;
+    public event Action<WidgetName, object> OnWidgetOpened;
 
     private void Awake()
     {
@@ -47,6 +48,7 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         _ads = GetComponent<AdsManager>();
+        _quest = GetComponentInChildren<QuestManager>();
     }
 
     private async void Start()
@@ -144,5 +146,6 @@ public class GameManager : MonoBehaviour
     public UserData GetUserData() { return userData; }
     public UserEconomy GetUserEconomy() { return userEconomy; }
     public GameData GetGameData() { return gameData; }
-    public AdsManager GetAds() { return _ads; }
+    public AdsManager GetAds() => _ads;
+    public QuestManager GetQuest() => _quest;
 }
