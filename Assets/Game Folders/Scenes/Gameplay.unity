@@ -26414,14 +26414,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fad07f72681aed64facebe8ddcdce861, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
+  _data:
+    activeStage: {fileID: 0}
+    activeCannon: {fileID: 0}
+    activeBomb: {fileID: 0}
+    currentLevel: 0
+    maxHp: 0
   bombPrefab: {fileID: 4816061704025862715, guid: 7d837f21d3d863a4b8f1bd09c7ad9cb5, type: 3}
+  cannonPrefab: {fileID: 3661914592159523125}
   enemySpawnerPosition: {fileID: 1320175982}
-  enemyPrefab:
-  - {fileID: 4147886520714273514, guid: f08a063221c0a4f449f0a4546879633e, type: 3}
-  - {fileID: 5557724121136756822, guid: 17764bae5e516b8499cadea9c02de329, type: 3}
-  - {fileID: 8608826710408225736, guid: 59b1219b6dfb0c74aa1d94f7ba78d46d, type: 3}
-  - {fileID: 4572738301574398076, guid: d05a7947627a43b49b63b79f4395b0bb, type: 3}
-  - {fileID: 7102411773562152822, guid: 081b07a9633ace14388b05ab2255dae3, type: 3}
   currentHp: 0
   currentBombDamage: 0
   currentBombExplotion: 0
@@ -51972,6 +51973,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 1, z: 4}
   m_Center: {x: -0.00000032782555, y: 0.5, z: -0.000000059604645}
+--- !u!114 &3661914592159523125 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2486901521258331550, guid: 68381094e92763c4f9bc0e2d28abd393, type: 3}
+  m_PrefabInstance: {fileID: 3661914592159523122}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661914592159523123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 836e4f2ad639f134aa3a6e91756c86fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cannon
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

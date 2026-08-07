@@ -42,7 +42,6 @@ public class QuestPage : Page
         await _quest.InitializeQuests();
         resetTimeUtc = _quest.GetNextResetTimeUtc();
         isCountingDown = true;
-        RefreshUI();
     }
 
     private void Update()
@@ -68,8 +67,15 @@ public class QuestPage : Page
 
         // Bersihkan card lama
         foreach (var card in spawnedCards)
+        {
             Destroy(card.gameObject);
+        }
         spawnedCards.Clear();
+
+        foreach (Transform t in questContent)
+        {
+            Destroy(t.gameObject);
+        }
 
         // Spawn card sesuai quest hari ini
         foreach (var quest in data.quests)

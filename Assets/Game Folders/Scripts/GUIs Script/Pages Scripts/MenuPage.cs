@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class MenuPage : Page
 {
     [SerializeField] private Button playButton;
+    [SerializeField] private TMP_Text feeText;
+
     [SerializeField] private Button profileButton;
 
     [SerializeField] private Button bombCollectionButton;
@@ -14,8 +16,11 @@ public class MenuPage : Page
 
     [SerializeField] private StageSO activeStage;
     private int stageIndex = 0;
+    private int levelIndex = 0;
+    private int subLevelIndex = 0;
 
-    [SerializeField] private TMP_Text stageName;
+    [SerializeField] private TMP_Text stageNameText;
+    [SerializeField] private TMP_Text stageNumberText;
     [SerializeField] private GameObject stageLock;
     [SerializeField] private Button leftButton;
     [SerializeField] private Button rightButton;
@@ -43,13 +48,31 @@ public class MenuPage : Page
     {
         if (isRight) 
         {
-            stageIndex++;
-            if(stageIndex > 2) { stageIndex = 0; }
+            subLevelIndex++;
+            if (subLevelIndex >= activeStage.allLevels[levelIndex].waveDatas.Length) 
+            {
+                levelIndex++;
+                subLevelIndex = 0;
+
+                if (levelIndex >= activeStage.allLevels.Length)
+                {
+                    stageIndex++;
+                    levelIndex = 0;
+                    subLevelIndex = 0;
+
+                    if (stageIndex >= 3)
+                    {
+                        stageIndex = 0;
+                        levelIndex = 0;
+                        subLevelIndex = 0;
+                    }
+                }
+            }
         }
         else
         {
-            stageIndex--;
-            if(stageIndex < 0) { stageIndex = 2; }
+            subLevelIndex--;
+            if(stageIndex < 0) { return; }
         }
 
         SetupStage();
@@ -58,8 +81,14 @@ public class MenuPage : Page
     private void SetupStage()
     {
         activeStage = GameManager.Instance.GetStageByIndex(stageIndex);
-        stageName.text = activeStage.name;
-        stageLock.SetActive(activeStage.isLocked);
+        stageNameText.text = $"{activeStage.stageName}";
+        stageNumberText.text = $"{activeStage.allLevels[levelIndex].levelName}-{subLevelIndex + 1}";
+
+        bool isLocked = activeStage.allLevels[levelIndex].waveDatas[subLevelIndex].isLocked;
+        stageLock.SetActive(isLocked);
+        feeText.text = $"{activeStage.allLevels[levelIndex].priceFee.amount}";
+
+        playButton.interactable = !isLocked;
     }
 
     private void PlayGame()

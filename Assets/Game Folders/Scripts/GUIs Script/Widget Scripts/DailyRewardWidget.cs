@@ -13,10 +13,17 @@ public class DailyRewardWidget : Widget
         public int Streak;
     }
 
+    [Serializable]
+    public class DailyRewardProperties
+    {
+        public DailyRewardCard card;
+        public Reward[] allRewards;
+    }
+
     [SerializeField] private Button closeButton;
-    [SerializeField] private DailyRewardData[] allDatas;
+
     [SerializeField] private RewardDayStatus[] allStatus;
-    [SerializeField] private DailyRewardCard[] allCards;
+    [SerializeField] private DailyRewardProperties[] allProperties;
 
     public const string DAILY_REWARD = "daily_reward";
 
@@ -38,8 +45,8 @@ public class DailyRewardWidget : Widget
 
         for (int i = 0; i < statuses.Count; i++)
         {
-            var _card = allCards[i]; // referensi ke UI slot hari ke-i
-
+            DailyRewardCard _card = allProperties[i].card; // referensi ke UI slot hari ke-i
+            _card.SetupCard(allProperties[i].allRewards);
             switch (statuses[i])
             {
                 case RewardDayStatus.Claimed:
@@ -124,12 +131,12 @@ public class DailyRewardWidget : Widget
         int reward = rewardTable[Mathf.Min(streak - 1, rewardTable.Length - 1)];
 
         var newData = new Dictionary<string, object>
-    {
-        { DAILY_REWARD, new Dictionary<string, object> {
-            { "lastClaim", now.ToString("o") },
-            { "streak", streak }
-        }}
-    };
+        {
+            { DAILY_REWARD, new Dictionary<string, object> {
+                { "lastClaim", now.ToString("o") },
+                { "streak", streak }
+            }}
+        };
         await CloudSaveService.Instance.Data.Player.SaveAsync(newData);
 
         return reward;

@@ -20,7 +20,6 @@ public class AuthenticationHandler
         {
             await UnityServices.InitializeAsync();
             SetupAuthEventHandlers();
-            Debug.Log("UGS berhasil diinisialisasi. State: " + UnityServices.State);
 
             await InitializeAndSignInAnonymouslyAsync();
         }

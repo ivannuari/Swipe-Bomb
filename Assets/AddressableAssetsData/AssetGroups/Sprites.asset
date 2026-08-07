@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d696fceca4c164275a7601cd8213acf6
+    m_Address: COINS
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fb3c6e32e4e2345aaa36ef880a441f92
     m_Address: GEM
     m_ReadOnly: 0

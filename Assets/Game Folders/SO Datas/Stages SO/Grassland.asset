@@ -14,40 +14,76 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageSO
   stageName: Grassland
   stageObject: {fileID: 0}
-  isLocked: 0
   allLevels:
   - levelName: Stage 1
-    level: 0
-    isLocked: 0
-    waveDatas: []
+    priceFee:
+      currenciesType: 0
+      amount: 50
+    waveDatas:
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 8
+      isLocked: 0
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 9
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 10
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 13
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 15
+      isLocked: 1
     BossData:
-      enemyData: {fileID: 0}
-      count: 0
+      enemyData: {fileID: 11400000, guid: cbeb7d96f6f1fe442b293803fd7c8d27, type: 2}
+      count: 3
+      isLocked: 1
   - levelName: Stage 2
-    level: 1
-    isLocked: 1
-    waveDatas: []
+    priceFee:
+      currenciesType: 0
+      amount: 100
+    waveDatas:
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 8
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 9
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 10
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 13
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 15
+      isLocked: 1
     BossData:
-      enemyData: {fileID: 0}
-      count: 0
+      enemyData: {fileID: 11400000, guid: cbeb7d96f6f1fe442b293803fd7c8d27, type: 2}
+      count: 3
+      isLocked: 1
   - levelName: Stage 3
-    level: 2
-    isLocked: 1
-    waveDatas: []
+    priceFee:
+      currenciesType: 0
+      amount: 150
+    waveDatas:
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 8
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 9
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: bae61246372799b479d8db97b7a8932f, type: 2}
+      count: 10
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 13
+      isLocked: 1
+    - enemyData: {fileID: 11400000, guid: a1128c1f0c6609a42976893c09383385, type: 2}
+      count: 15
+      isLocked: 1
     BossData:
-      enemyData: {fileID: 0}
-      count: 0
-  - levelName: Stage 4
-    level: 3
-    isLocked: 1
-    waveDatas: []
-    BossData:
-      enemyData: {fileID: 0}
-      count: 0
-  - levelName: Stage 5
-    level: 4
-    isLocked: 1
-    waveDatas: []
-    BossData:
-      enemyData: {fileID: 0}
-      count: 0
+      enemyData: {fileID: 11400000, guid: cbeb7d96f6f1fe442b293803fd7c8d27, type: 2}
+      count: 3
+      isLocked: 1

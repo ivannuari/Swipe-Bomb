@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.Services.Economy;
 using Unity.Services.Economy.Model;
-using UnityEngine;
 
 [System.Serializable]
 public class UserEconomy
@@ -20,6 +19,35 @@ public class UserEconomy
             if(s.CurrencyId == "COIN") { AddCurrencies(CurrenciesType.Coin, (int)s.Balance); }
             if(s.CurrencyId == "GEM") { AddCurrencies(CurrenciesType.Gem, (int)s.Balance); }
         }
+    }
+
+    public async void AddCurrencies(Reward reward)
+    {
+        int total = 0;
+        switch (reward.currenciesType)
+        {
+            case CurrenciesType.Coin:
+                coin += reward.amount;
+                total = coin;
+                break;
+            case CurrenciesType.Gem:
+                gem += reward.amount;
+                total = gem;
+                break;
+            case CurrenciesType.Item:
+                break;
+            case CurrenciesType.Coins:
+                coin += reward.amount;
+                total = coin;
+                break;
+            case CurrenciesType.Gems:
+                gem += reward.amount;
+                total = gem;
+                break;
+        }
+
+        await AddCurrenciesAsync(reward);
+        GameManager.Instance.UpdateBalance(reward.currenciesType, total);
     }
 
     public void AddCurrencies(CurrenciesType tipe, int amount)
@@ -46,16 +74,52 @@ public class UserEconomy
         return result.Balances; // List<PlayerBalance>
     }
 
-    public async Task<long> AddGold(int amount)
+    public async Task<long> AddCurrenciesAsync(Reward reward)
     {
-        PlayerBalance newBalance = await EconomyService.Instance.PlayerBalances.IncrementBalanceAsync("COIN", amount);
+        string key = string.Empty;
+        switch (reward.currenciesType)
+        {
+            case CurrenciesType.Coin:
+                key = "COIN";
+                break;
+            case CurrenciesType.Gem:
+                key = "GEM";
+                break;
+            case CurrenciesType.Item:
+                break;
+            case CurrenciesType.Coins:
+                key = "COIN";
+                break;
+            case CurrenciesType.Gems:
+                key = "GEM";
+                break;
+        }
+        PlayerBalance newBalance = await EconomyService.Instance.PlayerBalances.IncrementBalanceAsync(key, reward.amount);
         return newBalance.Balance;
     }
 
     // Untuk mengurangi, pakai angka negatif atau method Decrement jika tersedia di versi SDK kamu
-    public async Task<long> SpendGold(int amount)
+    public async Task<long> SpendCurrenciesAsync(Reward fee)
     {
-        PlayerBalance newBalance = await EconomyService.Instance.PlayerBalances.IncrementBalanceAsync("COIN", -amount);
+        string key = string.Empty;
+        switch (fee.currenciesType)
+        {
+            case CurrenciesType.Coin:
+                key = "COIN";
+                break;
+            case CurrenciesType.Gem:
+                key = "GEM";
+                break;
+            case CurrenciesType.Item:
+                break;
+            case CurrenciesType.Coins:
+                key = "COIN";
+                break;
+            case CurrenciesType.Gems:
+                key = "GEM";
+                break;
+        }
+        PlayerBalance newBalance = await EconomyService.Instance.PlayerBalances.IncrementBalanceAsync(key, -fee.amount);
         return newBalance.Balance;
     }
 

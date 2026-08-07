@@ -101,9 +101,14 @@ public class GameManager : MonoBehaviour
         OnUserDataUpdated?.Invoke(userData);
     }
 
-    public StageSO GetStageByIndex(int stageIndex)
+    public StageSO GetStageByIndex(int biomeIndex)
     {
-        return allStages[stageIndex];
+        return allStages[biomeIndex];
+    }
+
+    public void SetGameData(GameData newData)
+    {
+        gameData = newData;
     }
 
     public async Task<Enemy> GetEnemy(string key)
@@ -124,12 +129,12 @@ public class GameManager : MonoBehaviour
 
     public async Task<Sprite> GetSprite(string key)
     {
-        AsyncOperationHandle<GameObject> handle = Addressables.LoadAssetAsync<GameObject>(key);
-        GameObject gambar = await handle.Task;
+        AsyncOperationHandle<Sprite> handle = Addressables.LoadAssetAsync<Sprite>(key);
+        var gambar = await handle.Task;
 
         if (handle.Status == AsyncOperationStatus.Succeeded)
         {
-            return gambar.GetComponent<Sprite>();
+            return gambar;
         }
         else
         {

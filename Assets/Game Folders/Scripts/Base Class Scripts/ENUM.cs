@@ -44,7 +44,9 @@ public enum CurrenciesType
 {
     Coin,
     Gem,
-    Item
+    Item,
+    Coins,
+    Gems
 }
 
 public enum WidgetName
@@ -52,7 +54,8 @@ public enum WidgetName
     DailyReward,
     Profile,
     CannonCollection,
-    BombCollection
+    BombCollection,
+    GetItem
 }
 
 public enum RewardDayStatus
@@ -70,4 +73,14 @@ public enum QuestType
     OpenLocker,
     UseSkill,
     PlayMatch
+}
+
+public enum Rank
+{
+    Beginner,
+    Elite,
+    Master,
+    GrandMaster,
+    Epic,
+    Legend
 }

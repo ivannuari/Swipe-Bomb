@@ -9,7 +9,7 @@ public class Widget : MonoBehaviour
 
     }
 
-    public void SetupWidget(object T)
+    public virtual void SetupWidget(object T)
     {
 
     }

@@ -17,14 +17,23 @@ public class ItemFrame : MonoBehaviour
     public async void SetupCard(Reward item)
     {
         amountText.text = item.amount.ToString();
+        Sprite _iconSprite = null;
         switch (item.currenciesType)
         {
             case CurrenciesType.Coin:
-                icon.sprite = await GameManager.Instance.GetSprite("COIN");
+                _iconSprite = await GameManager.Instance.GetSprite("COIN");
                 break;
             case CurrenciesType.Gem:
-                icon.sprite = await GameManager.Instance.GetSprite("GEM");
+                _iconSprite = await GameManager.Instance.GetSprite("GEM");
+                break;
+            case CurrenciesType.Coins:
+                _iconSprite = await GameManager.Instance.GetSprite("COINS");
+                break;
+            case CurrenciesType.Gems:
+                _iconSprite = await GameManager.Instance.GetSprite("GEMS");
                 break;
         }
+        
+        if (_iconSprite != null) icon.sprite = _iconSprite; 
     }
 }

@@ -45,7 +45,7 @@ public class AimSwipeHandler : MonoBehaviour
             {
                 float forceX = touch.position.ReadValue().x - _startPos.x;
                 float forceY = touch.position.ReadValue().y - _startPos.y;
-                GameController.Instance.MoveCannon(new Vector2(forceX, forceY));
+                GameController.Instance.ControlCannon(new Vector2(forceX, forceY));
             }
 
             if (touch.press.wasReleasedThisFrame && _isTouching)

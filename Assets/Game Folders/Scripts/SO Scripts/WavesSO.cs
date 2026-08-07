@@ -13,4 +13,5 @@ public class WaveData
 {
     public EnemySO enemyData;
     public int count;
+    public bool isLocked;
 }

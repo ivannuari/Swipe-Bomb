@@ -19,13 +19,13 @@ public class Cannon : MonoBehaviour
     {
         _trajectory = GetComponentInChildren<TrajectoryPredictor>();
         GameController.Instance.OnSwiped += Instance_OnSwiped;
-        GameController.Instance.OnCannonMoved += Instance_OnCannonMoved;
+        GameController.Instance.OnCannonControlled += Instance_OnCannonMoved;
     }
 
     private void OnDestroy()
     {
         GameController.Instance.OnSwiped -= Instance_OnSwiped;
-        GameController.Instance.OnCannonMoved -= Instance_OnCannonMoved;
+        GameController.Instance.OnCannonControlled -= Instance_OnCannonMoved;
     }
 
     private void Instance_OnSwiped(SwipeData _data)

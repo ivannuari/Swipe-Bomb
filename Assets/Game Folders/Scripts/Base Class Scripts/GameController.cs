@@ -6,12 +6,12 @@ public class GameController : MonoBehaviour
 {
     public static GameController Instance;
 
-    private GameData _data;
+    [SerializeField] private GameData _data;
 
     public Bomb bombPrefab;
+    public Cannon cannonPrefab;
 
     [SerializeField] private Transform enemySpawnerPosition;
-    [SerializeField] private Enemy[] enemyPrefab;
 
     [SerializeField] private float currentHp;
     [SerializeField] private float currentBombDamage;
@@ -28,7 +28,7 @@ public class GameController : MonoBehaviour
     private WavesHandler wavesHandler;
 
     public event Action<SwipeData> OnSwiped;
-    public event Action<Vector2> OnCannonMoved;
+    public event Action<Vector2> OnCannonControlled;
     public event Action<int> OnWavesStarted;
     public event Action<float,float> OnHpUpdated;
     public event Action OnBossAppeared;
@@ -36,13 +36,13 @@ public class GameController : MonoBehaviour
 
     private void Awake()
     {
-        wavesHandler = GetComponent<WavesHandler>();
-
-        _data = GameManager.Instance.GetGameData();
         if (Instance == null) { Instance = this; }
+        wavesHandler = GetComponent<WavesHandler>();
+        _data = GameManager.Instance.GetGameData();
 
         currentBombDamage = _data.activeBomb.damage;
         currentBombExplotion = _data.activeBomb.explotionRadius;
+        
         bombPrefab.SetData(_data.activeBomb);
 
         currentHp = _data.maxHp;
@@ -55,47 +55,13 @@ public class GameController : MonoBehaviour
         OnHpUpdated?.Invoke(currentHp, _data.maxHp);
     }
 
-    private async void StartWaves()
+    private void StartWaves()
     {
         if (isBossAppear) 
         {
             //end game
             return;
         }
-
-        wavesNumber++;
-
-        var _waves = wavesHandler.GetWavesLevel(_data.currentLevel);
-
-        if (wavesNumber < 11)
-        {
-            var _wavesSO = _waves.waveData.waveDatas[wavesNumber - 1];
-            string _enemyKey = _wavesSO.enemyData.enemyPath;
-
-            Enemy _enemyPrefab = await GameManager.Instance.GetEnemy(_enemyKey);
-
-            for (int i = 0; i < _wavesSO.count; i++)
-            {
-                Enemy e = Instantiate(_enemyPrefab, enemySpawnerPosition.position, Quaternion.identity);
-                e.SetModifier(_data.currentLevel, wavesNumber);
-            }
-
-            OnWavesStarted?.Invoke(wavesNumber);
-        }
-        else
-        {
-            var _bossSO = _waves.waveData.BossData;
-            string _bossKey = _bossSO.enemyData.enemyPath;
-
-            Enemy _bossPrefab = await GameManager.Instance.GetEnemy(_bossKey);
-            Enemy e = Instantiate(_bossPrefab, enemySpawnerPosition.position, Quaternion.identity);
-            e.SetBoss();
-
-            isBossAppear = true;
-            OnBossAppeared?.Invoke();
-        }
-
-        StartCoroutine(NextWaves());
     }
 
     IEnumerator NextWaves()
@@ -115,9 +81,9 @@ public class GameController : MonoBehaviour
         GameManager.Instance.ChangeState(GameState.EndGame);
     }
 
-    public void MoveCannon(Vector2 forceData)
+    public void ControlCannon(Vector2 forceData)
     {
-        OnCannonMoved?.Invoke(forceData);
+        OnCannonControlled?.Invoke(forceData);
     }
 
     public bool IsPlayerWin() { return isWin; }

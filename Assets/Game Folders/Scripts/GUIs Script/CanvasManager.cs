@@ -31,6 +31,7 @@ public class CanvasManager : MonoBehaviour
     private void OnDestroy()
     {
         GameManager.Instance.OnStateChanged -= Instance_OnStateChanged;
+        GameManager.Instance.OnWidgetOpened -= Instance_OnWidgetOpened;
     }
 
     private void Instance_OnStateChanged(GameState newState)

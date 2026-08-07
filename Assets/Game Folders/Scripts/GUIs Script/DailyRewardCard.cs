@@ -16,14 +16,38 @@ public class DailyRewardCard : MonoBehaviour
     [SerializeField] private GameObject activeCover;
     [SerializeField] private GameObject lockCover;
 
+    private Reward[] rewards;
+
     private void OnEnable()
     {
         dayText.text = $"Day {day}";
     }
 
-    public void SetupCard()
+    public async void SetupCard(Reward[] allRewards)
     {
+        rewards = allRewards;
 
+        Sprite _sprite = null;
+        switch (allRewards[0].currenciesType)
+        {
+            case CurrenciesType.Coin:
+                _sprite = await GameManager.Instance.GetSprite("COIN");
+                break;
+            case CurrenciesType.Gem:
+                _sprite = await GameManager.Instance.GetSprite("GEM");
+                break;
+            case CurrenciesType.Item:
+                break;
+            case CurrenciesType.Coins:
+                _sprite = await GameManager.Instance.GetSprite("COINS");
+                break;
+            case CurrenciesType.Gems:
+                _sprite = await GameManager.Instance.GetSprite("GEMS");
+                break;
+        }
+
+        iconImage.sprite = _sprite;
+        amountText.text = allRewards[0].amount.ToString();
     }
 
     public void SetClaimed()
@@ -60,6 +84,6 @@ public class DailyRewardCard : MonoBehaviour
 
     public void ClaimReward()
     {
-
+        GameManager.Instance.ShowWidget(WidgetName.GetItem, rewards);
     }
 }

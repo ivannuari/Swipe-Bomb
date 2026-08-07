@@ -19,7 +19,7 @@ MonoBehaviour:
     minTarget: 20
     maxTarget: 20
     reward:
-      currenciesType: 0
+      currenciesType: 3
       amount: 150
   - questId: Win 2 Match
     description: Win 2 Match
@@ -27,7 +27,7 @@ MonoBehaviour:
     minTarget: 2
     maxTarget: 2
     reward:
-      currenciesType: 0
+      currenciesType: 3
       amount: 200
   - questId: Play 5 Match
     description: Play 5 Match
@@ -35,7 +35,7 @@ MonoBehaviour:
     minTarget: 5
     maxTarget: 5
     reward:
-      currenciesType: 0
+      currenciesType: 3
       amount: 200
   - questId: Kill 25 Monsters
     description: Kill 25 Monsters
@@ -43,7 +43,7 @@ MonoBehaviour:
     minTarget: 25
     maxTarget: 25
     reward:
-      currenciesType: 0
+      currenciesType: 3
       amount: 250
   - questId: Try a skill
     description: Use a skill
@@ -51,5 +51,5 @@ MonoBehaviour:
     minTarget: 1
     maxTarget: 1
     reward:
-      currenciesType: 0
+      currenciesType: 3
       amount: 150
