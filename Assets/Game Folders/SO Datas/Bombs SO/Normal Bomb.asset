@@ -12,8 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47dba90a7f7d8964b886915a91444fdf, type: 3}
   m_Name: Normal Bomb
   m_EditorClassIdentifier: Assembly-CSharp::BombSO
-  bombName: Normal
-  damage: 2.5
-  explotionRadius: 3
-  fx: 0
-  criticalChances: 25
+  indentity:
+    id: BOMB_NORMAL
+    name: 
+    description: 
+    rarity: 0
+  progression:
+    level: 0
+    maxLevel: 0
+    upgradeCost:
+      currenciesType: 0
+      amount: 0
+    sellValue:
+      currenciesType: 0
+      amount: 0
+  combat:
+    damage: 0
+    explotionRadius: 0
+    criticalChance: 0
+    criticalMultiplier: 0
+    throwforce: 0
+    projectileSpeed: 0
+    fuseTime: 0

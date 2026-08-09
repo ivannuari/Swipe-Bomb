@@ -53,6 +53,6 @@ public class Bomb : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, data.explotionRadius);
+        Gizmos.DrawWireSphere(transform.position, data.combat.explotionRadius);
     }
 }

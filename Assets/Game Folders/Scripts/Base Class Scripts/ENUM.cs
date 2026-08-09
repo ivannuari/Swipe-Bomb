@@ -84,3 +84,18 @@ public enum Rank
     Epic,
     Legend
 }
+
+public enum BombEffect
+{
+    Normal,
+    Burn,
+    Slow
+}
+
+public enum Rarity
+{
+    Common,
+    Rare,
+    Epic,
+    Legendary
+}

@@ -40,8 +40,8 @@ public class GameController : MonoBehaviour
         wavesHandler = GetComponent<WavesHandler>();
         _data = GameManager.Instance.GetGameData();
 
-        currentBombDamage = _data.activeBomb.damage;
-        currentBombExplotion = _data.activeBomb.explotionRadius;
+        currentBombDamage = _data.activeBomb.combat.damage;
+        currentBombExplotion = _data.activeBomb.combat.explotionRadius;
         
         bombPrefab.SetData(_data.activeBomb);
 
